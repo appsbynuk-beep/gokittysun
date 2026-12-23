@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group Order</title>
+  <meta name="description" content="Lihat produk Group Order yang sedang dibuka, pesan dengan mudah, dan cek status pesananmu.">
+  <meta name="theme-color" content="#FAF7F3">
+  <link rel="icon" href="img/mascot-fox.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/public.css">
+  <link rel="stylesheet" href="css/scrapbook.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body class="public">
+  <header class="pub-head">
+    <div class="wrap pub-nav">
+      <a class="pub-brand" href="#produk"><img src="img/icon.svg" alt=""><span id="brandName">Group Order</span></a>
+      <nav class="pub-links" aria-label="Menu">
+        <a href="#produk" data-nav="produk">Produk</a>
+        <a href="#order" data-nav="order">Order</a>
+        <a href="#cek" data-nav="cek">Cek Pesanan</a>
+        <a href="#resi" data-nav="resi">Cek Resi</a>
+        <a href="#testimoni" data-nav="testimoni">Testimoni</a>
+      </nav>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="pub-foot">
+    <div class="wrap row">
+      <span>© <span id="year"></span> <span id="footName">Group Order</span></span>
+      <span class="spacer"></span>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#faq">FAQ</a>
+      <span id="footContact"></span>
+    </div>
+  </footer>
+  <script src="js/ui.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

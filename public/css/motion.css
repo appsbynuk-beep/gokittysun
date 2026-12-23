@@ -1,0 +1,128 @@
+/* =========================================================
+   Motion ✦ — cute, gentle animations.
+   Uses the individual `translate` / `scale` / `rotate` properties so they
+   stack on top of the tilted scrapbook transforms instead of replacing them.
+   Everything is switched off for people who prefer reduced motion.
+   ========================================================= */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); --soft-ease: cubic-bezier(.22, .8, .24, 1); }
+
+@keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes popIn { 0% { opacity: 0; scale: .6; } 60% { opacity: 1; scale: 1.07; } 100% { scale: 1; } }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes bobSmall { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@keyframes sway { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+@keyframes twinkle { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: .55; opacity: .45; } }
+@keyframes heartbeat { 0%, 100% { scale: 1; } 15% { scale: 1.25; } 30% { scale: .95; } 45% { scale: 1.15; } }
+@keyframes jelly { 0% { scale: 1 1; } 30% { scale: 1.08 .92; } 50% { scale: .95 1.05; } 70% { scale: 1.03 .97; } 100% { scale: 1 1; } }
+@keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -6deg; } 75% { rotate: 6deg; } }
+@keyframes wave { 0%, 60%, 100% { rotate: 0deg; } 10% { rotate: 14deg; } 20% { rotate: -8deg; } 30% { rotate: 12deg; } 40% { rotate: -4deg; } }
+@keyframes ring { 0%, 100% { rotate: 0deg; } 15% { rotate: 18deg; } 30% { rotate: -16deg; } 45% { rotate: 12deg; } 60% { rotate: -8deg; } 75% { rotate: 4deg; } }
+@keyframes peekaboo { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 0 10px; } 90% { translate: 0 -4px; } }
+@keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(122, 46, 69, .45); } 100% { box-shadow: 0 0 0 9px rgba(122, 46, 69, 0); } }
+@keyframes dropIn { 0% { opacity: 0; translate: 0 -40px; } 60% { opacity: 1; translate: 0 6px; } 100% { translate: 0 0; } }
+@keyframes sheetIn { 0% { opacity: 0; translate: 70px 0; } 65% { opacity: 1; translate: -6px 0; } 100% { translate: 0 0; } }
+@keyframes dlgPop { 0% { opacity: 0; scale: .85; } 65% { opacity: 1; scale: 1.03; } 100% { scale: 1; } }
+@keyframes toastIn { 0% { opacity: 0; translate: 0 24px; scale: .9; } 60% { opacity: 1; translate: 0 -4px; scale: 1.02; } 100% { translate: 0 0; scale: 1; } }
+@keyframes fall {
+  0% { opacity: 0; translate: 0 -10vh; rotate: 0deg; }
+  10% { opacity: 1; }
+  100% { opacity: 0; translate: var(--dx, 0) 105vh; rotate: var(--rot, 360deg); }
+}
+@keyframes shimmerText { to { background-position: 200% 0; } }
+
+/* ---------- scroll / render reveal (added by motion.js) ---------- */
+.rv { opacity: 0; translate: 0 22px; }
+.rv.in { opacity: 1; translate: 0 0; transition: opacity .55s var(--soft-ease) var(--rv-d, 0ms), translate .7s var(--spring) var(--rv-d, 0ms); }
+
+/* ---------- public hero ---------- */
+.hero > div:first-child > * { animation: rise .7s var(--spring) both; }
+.hero > div:first-child > *:nth-child(1) { animation-delay: .05s; }
+.hero > div:first-child > *:nth-child(2) { animation: popIn .9s var(--spring) .15s both; }
+.hero > div:first-child > *:nth-child(3) { animation-delay: .3s; }
+.hero > div:first-child > *:nth-child(4) { animation-delay: .4s; }
+.hero > div:first-child > *:nth-child(5) { animation-delay: .5s; }
+.hero > div:first-child > *:nth-child(6) { animation-delay: .6s; }
+.hero h1.hero-logo img { transition: rotate .4s var(--spring), scale .4s var(--spring); }
+.hero h1.hero-logo:hover img { rotate: -2deg; scale: 1.03; }
+.hero .status::before { animation: pulseDot 1.6s ease-out infinite; }
+.hero-cover { animation: popIn .9s var(--spring) .25s both; }
+.hero-cover .pic.duo .m-fox { animation: bob 3.4s ease-in-out infinite; }
+.hero-cover .pic.duo .m-bunny { animation: bob 3.9s ease-in-out .6s infinite, sway 5s ease-in-out infinite; }
+.hero-cover .peek { animation: peekaboo 4.5s ease-in-out 1.5s infinite; }
+.hero-cover .peek2 { animation: bob 3.6s ease-in-out infinite; }
+.hero-cover .caption { animation: bobSmall 2.8s ease-in-out infinite; }
+.hero .doodle { animation: twinkle 2.6s ease-in-out infinite; }
+.hero .doodle.d2 { animation: heartbeat 2.2s ease-in-out infinite; }
+.hero .doodle.d3 { animation-delay: .9s; }
+.steps-line span { transition: rotate .3s var(--spring), translate .3s var(--spring); }
+.steps-line span:hover { rotate: 3deg; translate: 0 -3px; }
+
+/* ---------- buttons, links & chips ---------- */
+.btn:hover:not(:disabled) { animation: jelly .55s var(--soft-ease); }
+.pub-links a { transition: translate .25s var(--spring), background .2s, color .2s; }
+.pub-links a:hover { translate: 0 -2px; }
+.pub-brand img { transition: rotate .4s var(--spring), scale .4s var(--spring); }
+.pub-brand:hover img { rotate: -3deg; scale: 1.05; }
+.badge::before { display: inline-block; }
+.b-ok::before { animation: heartbeat 2.4s ease-in-out infinite; }
+
+/* ---------- product polaroids ---------- */
+.prod::before { transition: rotate .35s var(--spring); }
+.prod:hover::before { rotate: 6deg; }
+.prod .img img { transition: scale .6s var(--soft-ease); }
+.prod:hover .img img { scale: 1.06; }
+.prod .order-btn { transition: translate .25s var(--spring); }
+.prod:hover .order-btn { translate: 0 -2px; }
+
+/* ---------- pages ---------- */
+.success-mascot { animation: popIn 1s var(--spring) both, bobSmall 3s ease-in-out 1s infinite; }
+.idbox .v { background: linear-gradient(90deg, var(--burgundy) 0%, var(--pink-3) 50%, var(--burgundy) 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: shimmerText 3s linear infinite; }
+.empty img.mascot { animation: bob 3.2s ease-in-out infinite; }
+.qris-img { transition: scale .3s var(--spring), rotate .3s var(--spring); }
+.qris-img:hover { scale: 1.04; rotate: -2deg; }
+.resi-status { animation: popIn .7s var(--spring) both; }
+.timeline li::before { animation: popIn .5s var(--spring) both; }
+.timeline li:first-child::before { animation: popIn .5s var(--spring) both, pulseDot 1.8s ease-out .6s infinite; }
+.stepper .st.done .bar { animation: rise .5s var(--spring) both; }
+.summary { transition: rotate .4s var(--spring); }
+.summary:hover { rotate: -1deg; }
+
+/* ---------- overlays ---------- */
+.sheet { animation: sheetIn .5s var(--spring); }
+.dialog { animation: dlgPop .4s var(--spring); }
+.toast { animation: toastIn .45s var(--spring); }
+.notif { animation: dlgPop .35s var(--spring); transform-origin: top right; }
+
+/* ---------- admin ---------- */
+.login .card { animation: dropIn .8s var(--spring) both; }
+.login .mascot { animation: bobSmall 3s ease-in-out infinite; }
+.greet-wrap img { transform-origin: 50% 90%; animation: popIn .8s var(--spring) both, wave 4s ease-in-out 1s infinite; }
+.side .side-logo { animation: bobSmall 4s ease-in-out infinite; }
+.nav-a svg { transition: rotate .3s var(--spring), scale .3s var(--spring); }
+.nav-a:hover svg { rotate: -12deg; scale: 1.15; }
+.nav-a.on svg { animation: popIn .5s var(--spring); }
+.stat { transition: rotate .35s var(--spring), translate .35s var(--spring), box-shadow .3s; }
+.stat.click:hover { rotate: 0deg; translate: 0 -5px; }
+.stat::before { transition: rotate .3s var(--spring); }
+.stat:hover::before { rotate: 5deg; }
+.bell.ring svg { animation: ring .9s ease-in-out; transform-origin: 50% 10%; }
+.bell .dot:not([hidden]) { animation: popIn .4s var(--spring); }
+.sbar i { animation: growBar .9s var(--soft-ease) both; transform-origin: left; }
+@keyframes growBar { from { scale: 0 1; } to { scale: 1 1; } }
+.progress i { animation: growBar 1s var(--soft-ease) both; }
+.tabs button { transition: background .2s, color .2s, translate .25s var(--spring); }
+.tabs button:hover { translate: 0 -2px; }
+.pcard { transition: translate .3s var(--spring), box-shadow .3s; }
+.pcard:hover { translate: 0 -4px; box-shadow: var(--sh); }
+.pcard .img img { transition: scale .5s var(--soft-ease); }
+.pcard:hover .img img { scale: 1.05; }
+
+/* ---------- confetti (success page) ---------- */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 180; overflow: hidden; }
+.confetti i { position: absolute; top: 0; font-style: normal; font-weight: 800; line-height: 1; animation: fall var(--dur, 3s) cubic-bezier(.2, .6, .4, 1) var(--delay, 0s) forwards; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1 !important; translate: none !important; }
+  .confetti { display: none; }
+  .idbox .v { animation: none; color: var(--burgundy) !important; background: none; }
+}

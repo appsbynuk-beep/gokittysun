@@ -1,0 +1,21 @@
+{
+  "name": "go-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Group Order (GO) Management \u2014 public GO page, orders, payments (DP & pelunasan), members, shipping, and financial recap.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/server.js",
+    "demo": "node --disable-warning=ExperimentalWarning scripts/seed-demo.js",
+    "test": "node --disable-warning=ExperimentalWarning scripts/test-api.js",
+    "cf:local": "node --disable-warning=ExperimentalWarning scripts/cf-local.mjs",
+    "cf:deploy": "npx wrangler deploy",
+    "vercel:local": "node --disable-warning=ExperimentalWarning scripts/vercel-local.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  }
+}
